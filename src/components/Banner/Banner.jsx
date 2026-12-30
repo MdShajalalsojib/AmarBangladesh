@@ -46,7 +46,7 @@ function Banner({ language }) {
             )}
           </h1>
 
-          <p className="mt-5 max-w-xl text-lg leading-snug text-white/90 sm:mt-6 sm:text-xl md:text-2xl">
+          <p className="mt-4 max-w-xl text-lg leading-snug text-white/90 sm:mt-6 sm:text-xl md:text-2xl">
             {isBangla
               ? 'প্রাণবন্ত শহর থেকে শান্ত গ্রাম—আবিষ্কার করুন বাংলাদেশ।'
               : 'From vibrant cities to peaceful villages, discover Bangladesh.'}

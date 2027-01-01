@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar/Navbar.jsx'
 import Banner from './components/Banner/Banner.jsx'
+import Explore from './components/Explore/Explore.jsx'
 
 const pages = [
-  { path: '/explore', en: 'Explore', bn: 'অন্বেষণ' },
   { path: '/digital-atlas', en: 'Digital Atlas', bn: 'ডিজিটাল মানচিত্র' },
   { path: '/my-roots', en: 'My Roots', bn: 'আমার শিকড়' },
   { path: '/passport', en: 'Passport', bn: 'পাসপোর্ট' },
@@ -25,7 +25,8 @@ function App() {
       />
       <main className="min-h-[calc(100vh-92px)]" aria-label={isBangla ? 'মূল বিষয়বস্তু' : 'Main content'}>
         <Routes>
-          <Route path="/" element={<Banner language={language} />} />
+          <Route path="/" element={<Explore language={language} />} />
+          <Route path="/explore" element={<Explore language={language} />} />
           {pages.map(({ path, en, bn }) => (
             <Route
               key={path}

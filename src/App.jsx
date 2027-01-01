@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar/Navbar.jsx'
 import Banner from './components/Banner/Banner.jsx'
 import Explore from './components/Explore/Explore.jsx'
@@ -25,8 +25,16 @@ function App() {
       />
       <main className="min-h-[calc(100vh-92px)]" aria-label={isBangla ? 'মূল বিষয়বস্তু' : 'Main content'}>
         <Routes>
-          <Route path="/" element={<Explore language={language} />} />
-          <Route path="/explore" element={<Explore language={language} />} />
+          <Route
+            path="/"
+            element={
+              <>
+                <Banner language={language} />
+                <Explore language={language} />
+              </>
+            }
+          />
+          <Route path="/explore" element={<Navigate to="/" replace />} />
           {pages.map(({ path, en, bn }) => (
             <Route
               key={path}
